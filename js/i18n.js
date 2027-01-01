@@ -1,0 +1,113 @@
+// UI text: [繁體中文, Bahasa Indonesia, English]
+window.I18N = (() => {
+  const LANGS = ['zh', 'id', 'en'];
+  const NAMES = { zh: '繁體中文', id: 'Bahasa Indonesia', en: 'English' };
+  const LOCALE = { zh: 'zh-TW', id: 'id-ID', en: 'en-GB' };
+  const T = {
+    app: ['線上檢查表', 'Checklist Online', 'Online Checklist'],
+    signin: ['使用 Google 帳號登入', 'Masuk dengan Google', 'Sign in with Google'],
+    signout: ['登出', 'Keluar', 'Sign out'],
+    demo_mode: ['示範模式：資料只存在這個瀏覽器', 'Mode demo: data hanya disimpan di browser ini', 'Demo mode: data stays in this browser'],
+    demo_pick: ['選擇一個示範帳號', 'Pilih akun demo', 'Pick a demo account'],
+    demo_next: ['跳到隔天', 'Maju 1 hari', 'Skip to next day'],
+    demo_reset: ['重設示範', 'Reset demo', 'Reset demo'],
+    demo_reset_q: ['要清除所有示範資料嗎？', 'Hapus semua data demo?', 'Clear all demo data?'],
+    home: ['檢查表', 'Checklist', 'Checklists'],
+    admin: ['管理', 'Admin', 'Admin'],
+    users: ['使用者', 'Pengguna', 'Users'],
+    groups: ['群組', 'Grup', 'Groups'],
+    templates: ['表單設定', 'Pengaturan formulir', 'Form setup'],
+    all_groups: ['所有群組', 'Semua grup', 'All groups'],
+    no_group: ['您還沒有加入任何群組，請聯絡管理員。', 'Anda belum masuk grup mana pun. Hubungi admin.', 'You are not in a group yet. Please contact an admin.'],
+    sec_overdue: ['逾期', 'Terlambat', 'Overdue'],
+    sec_open: ['待完成', 'Belum selesai', 'To do'],
+    sec_done: ['已完成', 'Selesai', 'Completed'],
+    empty: ['目前沒有檢查表', 'Belum ada checklist', 'No checklists yet'],
+    last30: ['顯示最近 30 天', 'Menampilkan 30 hari terakhir', 'Showing the last 30 days'],
+    back: ['返回', 'Kembali', 'Back'],
+    not_found: ['找不到這份資料', 'Data tidak ditemukan', 'Not found'],
+    done: ['完成', 'Selesai', 'Done'],
+    ok: ['正常', 'Normal', 'OK'],
+    ng: ['異常', 'Tidak normal', 'Issue'],
+    na: ['不適用', 'N/A', 'N/A'],
+    note: ['備註', 'Catatan', 'Note'],
+    ng_hint: ['異常項目請補上備註或照片', 'Tambahkan catatan atau foto untuk masalah ini', 'Add a note or photo for this issue'],
+    add_photo: ['加照片', 'Tambah foto', 'Add photo'],
+    photo: ['照片', 'Foto', 'Photo'],
+    photo_expired: ['照片已過期', 'Foto kedaluwarsa', 'Photo expired'],
+    photo_limit: ['每個項目最多 3 張照片', 'Maksimal 3 foto per item', 'Up to 3 photos per item'],
+    photo_bad: ['無法讀取這張圖片，請改用 JPG 或 PNG', 'Gambar tidak terbaca, gunakan JPG atau PNG', 'Cannot read this image. Use JPG or PNG'],
+    del_photo_q: ['要刪除這張照片嗎？刪除後無法復原。', 'Hapus foto ini? Tidak bisa dikembalikan.', 'Delete this photo? This cannot be undone.'],
+    delete: ['刪除', 'Hapus', 'Delete'],
+    close: ['關閉', 'Tutup', 'Close'],
+    save: ['儲存', 'Simpan', 'Save'],
+    saved: ['已儲存', 'Tersimpan', 'Saved'],
+    edit: ['編輯', 'Ubah', 'Edit'],
+    users_hint: ['登入過的人會自動出現在這裡。', 'Orang yang pernah masuk otomatis muncul di sini.', 'Anyone who has signed in appears here.'],
+    is_admin: ['管理員', 'Admin', 'Admin'],
+    you: ['您', 'Anda', 'You'],
+    new_group: ['新增群組', 'Grup baru', 'New group'],
+    group_name: ['群組名稱', 'Nama grup', 'Group name'],
+    tz: ['時區', 'Zona waktu', 'Time zone'],
+    members: ['成員', 'Anggota', 'Members'],
+    people: ['人', 'orang', 'people'],
+    need_name: ['請輸入名稱', 'Isi nama', 'Enter a name'],
+    new_template: ['新增表單', 'Formulir baru', 'New form'],
+    need_group: ['請先建立群組', 'Buat grup terlebih dahulu', 'Create a group first'],
+    title: ['表單名稱', 'Nama formulir', 'Form name'],
+    group: ['群組', 'Grup', 'Group'],
+    repeat: ['重複', 'Pengulangan', 'Repeat'],
+    f_once: ['單次', 'Sekali', 'Once'],
+    f_daily: ['每天', 'Setiap hari', 'Daily'],
+    f_weekly: ['每週', 'Mingguan', 'Weekly'],
+    f_interval: ['每 N 天', 'Setiap N hari', 'Every N days'],
+    f_monthly: ['每月', 'Bulanan', 'Monthly'],
+    weekdays: ['星期', 'Hari', 'Weekdays'],
+    every_n: ['間隔天數', 'Jarak hari', 'Days between'],
+    month_day: ['每月幾號', 'Tanggal', 'Day of month'],
+    start: ['開始日期', 'Tanggal mulai', 'Start date'],
+    end: ['結束日期（可不填）', 'Tanggal selesai (opsional)', 'End date (optional)'],
+    keep: ['照片保留', 'Simpan foto', 'Keep photos'],
+    days: ['天', 'hari', 'days'],
+    active: ['啟用中', 'Aktif', 'Active'],
+    paused: ['已停用', 'Nonaktif', 'Paused'],
+    items: ['檢查項目', 'Item pemeriksaan', 'Items'],
+    add_item: ['新增項目', 'Tambah item', 'Add item'],
+    item_text: ['項目內容', 'Isi item', 'Item text'],
+    translate: ['其他語言（可不填）', 'Bahasa lain (opsional)', 'Other languages (optional)'],
+    ty_check: ['打勾', 'Centang', 'Checkbox'],
+    ty_status: ['正常／異常', 'Normal / tidak', 'OK / issue'],
+    ty_number: ['數值', 'Angka', 'Number'],
+    ty_text: ['文字', 'Teks', 'Text'],
+    up: ['上移', 'Naik', 'Move up'],
+    down: ['下移', 'Turun', 'Move down'],
+    apply_now: ['同時更新目前這一期的表單', 'Perbarui juga formulir periode ini', 'Also update the current form'],
+    apply_hint: ['已填的內容會保留；更早的紀錄不受影響。', 'Isian tetap disimpan; catatan lama tidak berubah.', 'Answers are kept; older records do not change.'],
+    need_items: ['請至少填一個項目', 'Isi minimal satu item', 'Add at least one item'],
+    need_weekday: ['請至少選一天', 'Pilih minimal satu hari', 'Pick at least one day'],
+    bad_dates: ['請檢查日期', 'Periksa tanggal', 'Check the dates'],
+    error: ['發生錯誤', 'Terjadi kesalahan', 'Something went wrong'],
+    loading: ['載入中…', 'Memuat…', 'Loading…'],
+  };
+  let lang = localStorage.getItem('lang');
+  if (!LANGS.includes(lang)) {
+    const n = (navigator.language || '').toLowerCase();
+    lang = n.startsWith('zh') ? 'zh' : n.startsWith('id') ? 'id' : 'en';
+  }
+  const apply = () => { document.documentElement.lang = LOCALE[lang]; };
+  apply();
+  return {
+    LANGS, NAMES,
+    get lang() { return lang; },
+    set(l) { lang = l; localStorage.setItem('lang', l); apply(); },
+    t: (k) => T[k]?.[LANGS.indexOf(lang)] ?? k,
+    // Item text in the current language, else the first one filled in.
+    label: (o) => o?.[lang] || o?.zh || o?.id || o?.en || '',
+    weekday: (i) => new Intl.DateTimeFormat(LOCALE[lang], { weekday: 'short', timeZone: 'UTC' })
+      .format(new Date(Date.UTC(2023, 0, 1 + i))),
+    date: (d) => new Intl.DateTimeFormat(LOCALE[lang], { month: 'short', day: 'numeric', weekday: 'short', timeZone: 'UTC' })
+      .format(new Date(d + 'T00:00:00Z')),
+    time: (ts) => new Intl.DateTimeFormat(LOCALE[lang], { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
+      .format(new Date(ts)),
+  };
+})();
