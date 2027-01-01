@@ -84,9 +84,9 @@
   }
 
   function control(item, v) {
-    const btn = (val, text, cls = '') => `<button data-act="value" data-v="${val}" class="${cls}${v === val ? ' on' : ''}" aria-pressed="${v === val}">${text}</button>`;
-    if (item.type === 'check') return `<div class="seg">${btn('done', '✓ ' + t('done'))}</div>`;
-    if (item.type === 'status') return `<div class="seg">${btn('ok', t('ok'))}${btn('ng', t('ng'), 'ng')}${btn('na', t('na'), 'na')}</div>`;
+    const box = (val) => `<label class="opt ${val}"><input type="checkbox" data-chg="tick" data-v="${val}"${v === val ? ' checked' : ''}>${t(val)}</label>`;
+    const boxes = { check: ['done'], status: ['ok', 'ng', 'na'] }[item.type];
+    if (boxes) return `<div class="seg" role="group" aria-label="${esc(label(item.label))}">${boxes.map(box).join('')}</div>`;
     return `<input type="${item.type}" ${item.type === 'number' ? 'step="any" inputmode="decimal"' : ''} data-chg="value" value="${esc(v)}" aria-label="${esc(label(item.label))}">`;
   }
 
@@ -275,10 +275,6 @@
     signout: async () => { await S.signOut(); go('#/'); },
     'next-day': () => S.nextDay(),
     reset: async () => { if (confirm(t('demo_reset_q'))) { await S.reset(); go('#/'); } },
-    value(el) {
-      const cid = route()[1], iid = itemId(el), v = el.dataset.v;
-      return S.saveEntry(cid, iid, { value: entryOf(cid, iid)?.value === v ? null : v });
-    },
     async view(el) {
       const p = byId(S.state.photos, el.dataset.id);
       const u = S.user();
@@ -331,6 +327,13 @@
     redraw() { readDraft(); render(); },
     admin: (el) => S.setAdmin(el.dataset.id, el.checked),
     value: (el) => S.saveEntry(route()[1], itemId(el), { value: el.value.trim() || null }),
+    // An item holds one answer, so ticking a box clears the others; unticking clears the answer.
+    async tick(el) {
+      const boxes = [...el.closest('.seg').querySelectorAll('input')];
+      boxes.forEach((b) => { b.checked = b === el && el.checked; b.disabled = true; });
+      try { await S.saveEntry(route()[1], itemId(el), { value: el.checked ? el.dataset.v : null }); }
+      finally { boxes.forEach((b) => { b.disabled = false; }); pending = true; flush(); } // show what was really saved
+    },
     note: (el) => S.saveEntry(route()[1], itemId(el), { note: el.value.trim() || null }),
     async photo(el) {
       const cid = route()[1], iid = itemId(el);
