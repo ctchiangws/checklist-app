@@ -3,6 +3,6 @@
 // The publishable (anon) key is meant to be public; access is enforced by the
 // rules in supabase/schema.sql. NEVER put the secret / service_role key here.
 window.APP_CONFIG = {
-  supabaseUrl: '',
-  supabaseKey: '',
+  supabaseUrl: 'https://rcvntbkrexkoydfbhqio.supabase.co',
+  supabaseKey: 'sb_publishable_KLbs8dF5nwDJWpxT6tSVYA_jBBXoI_l',
 };

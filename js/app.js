@@ -2,7 +2,9 @@
   const { esc, todayIn, itemDone, compress } = Util;
   const { t, label } = I18N;
   const cfg = window.APP_CONFIG || {};
-  const S = cfg.supabaseUrl && cfg.supabaseKey ? SupabaseStore(cfg) : DemoStore();
+  // Add ?demo to the address to try the demo even when Supabase is set up.
+  const demo = new URLSearchParams(location.search).has('demo');
+  const S = cfg.supabaseUrl && cfg.supabaseKey && !demo ? SupabaseStore(cfg) : DemoStore();
   const $ = (id) => document.getElementById(id);
   const MAX_PHOTOS = 3;
   const ZONES = ['Asia/Taipei', 'Asia/Jakarta', 'Asia/Makassar', 'Asia/Jayapura'];
